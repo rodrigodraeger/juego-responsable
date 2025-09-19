@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego Responsable - Expo ESI La Pampa | DAFAS</title>
+    <meta name="description" content="Información confiable sobre apuestas online, riesgos para jóvenes y juego responsable. Programa DAFAS La Pampa.">
+    
+    <!-- TODO: Favicon -->
+    <!-- <link rel="icon" href="/favicon.ico"> -->
+    
+    <style>
+        /* Reset y variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --bg-primary: #0e0f12;
+            --bg-card: #171a21;
+            --bg-card-hover: #1e2229;
+            --text-primary: #f8f9fa;
+            --text-secondary: #adb5bd;
+            --accent-primary: #4dabf7;
+            --accent-secondary: #51cf66;
+            --accent-warning: #ffd43b;
+            --accent-danger: #ff6b6b;
+            --border-color: #2d3748;
+            --border-radius: 12px;
+            --border-radius-lg: 14px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+        }
+        
+        /* Tipografía del sistema */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+        
+        /* Layout principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        /* Header y Hero */
+        .hero {
+            padding: 2rem 0 3rem;
+            text-align: center;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: var(--accent-primary);
+            color: var(--bg-primary);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Navegación por chips */
+        .nav-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+        
+        .chip {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            border: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+        }
+        
+        .chip:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--accent-primary);
+            transform: translateY(-1px);
+        }
+        
+        /* Botones principales */
+        .hero-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.875rem 1.5rem;
+            border-radius: var(--border-radius-lg);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+            min-width: 200px;
+        }
+        
+        .btn-primary {
+            background: var(--accent-primary);
+            color: var(--bg-primary);
+        }
+        
+        .btn-primary:hover {
+            background: #339af0;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .btn-secondary {
+            background: var(--accent-danger);
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #fa5252;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        /* Tip text */
+        .tip-text {
+            background: var(--bg-card);
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--accent-secondary);
+            font-size: 0.875rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .tip-text strong {
+            color: var(--accent-secondary);
+        }
+        
+        /* Grid de secciones */
+        .sections-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            padding: 3rem 0;
+        }
+        
+        .section-card {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: var(--border-radius-lg);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+        
+        .section-card:hover {
+            background: var(--bg-card-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .section-card h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--accent-primary);
+        }
+        
+        .section-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 1.5rem 0 0.75rem;
+            color: var(--accent-secondary);
+        }
+        
+        .section-card ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .section-card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .section-card li::before {
+            content: "•";
+            color: var(--accent-primary);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        /* Secciones específicas */
+        .warning-list li::before {
+            content: "⚠️";
+            font-size: 1rem;
+        }
+        
+        .contact-info {
+            text-align: center;
+        }
+        
+        .contact-info a {
+            color: var(--accent-primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .contact-info a:hover {
+            color: var(--accent-secondary);
+            text-decoration: underline;
+        }
+        
+        .contact-final {
+            background: var(--bg-primary);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            margin-top: 1.5rem;
+            border: 2px solid var(--accent-secondary);
+            font-weight: 600;
+            font-size: 1.125rem;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 2rem 0;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+        
+        /* Responsive */
+        @media (min-width: 640px) {
+            .hero-buttons {
+                flex-direction: row;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+        }
+        
+        @media (min-width: 800px) {
+            .sections-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .container {
+                padding: 0 2rem;
+            }
+        }
+        
+        /* Accesibilidad */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                scroll-behavior: auto !important;
+                transition: none !important;
+                animation: none !important;
+            }
+        }
+        
+        /* Focus states para accesibilidad */
+        .chip:focus,
+        .btn:focus,
+        a:focus {
+            outline: 2px solid var(--accent-primary);
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="badge">Expo ESI · La Pampa</div>
+            <h1>Juego Responsable<br>Info rápida y confiable</h1>
+            <p class="hero-subtitle">Información esencial sobre apuestas online, riesgos para jóvenes y recursos de apoyo del Programa DAFAS.</p>
+            
+            <!-- Navegación por chips -->
+            <nav class="nav-chips" aria-label="Navegación rápida">
+                <a href="#que-es" class="chip">¿Qué es?</a>
+                <a href="#legal" class="chip">Legal vs Ilegal</a>
+                <a href="#riesgos" class="chip">Riesgos</a>
+                <a href="#indicadores" class="chip">Indicadores</a>
+                <a href="#reco" class="chip">Recomendaciones</a>
+                <a href="#apps" class="chip">Apps</a>
+                <a href="#contacto" class="chip">Contacto</a>
+            </nav>
+            
+            <!-- Botones principales -->
+            <div class="hero-buttons">
+                <a href="https://raw.githubusercontent.com/rodrigodraeger/juego-responsable/main/MATERIALQREXPOESIJUVENTUD.pdf" class="btn btn-primary" aria-label="Descargar PDF completo" target="_blank" rel="noopener">
+                    📄 Descargar PDF
+                </a>
+                <a href="https://www.isslapampa.gob.ar/dafas_juego_ilegal/" 
+                   class="btn btn-secondary" 
+                   target="_blank" 
+                   rel="noopener"
+                   aria-label="Denunciar sitio ilegal de apuestas">
+                    🚨 Denunciar sitio ilegal
+                </a>
+            </div>
+            
+            <!-- Tip -->
+            <div class="tip-text">
+                💡 En Argentina, las plataformas legales terminan en <strong>bet.ar</strong>
+            </div>
+        </section>
+        
+        <!-- Secciones principales -->
+        <div class="sections-grid">
+            <!-- ¿Qué es? -->
+            <section id="que-es" class="section-card">
+                <h2>¿Qué es apostar?</h2>
+                <ul>
+                    <li><strong>Azar vs. habilidad:</strong> Las apuestas dependen del azar, no de tus habilidades o estrategias</li>
+                    <li><strong>Apuestas online:</strong> Cualquier apuesta por internet (póquer, ruleta, casino, etc.)</li>
+                    <li><strong>Apuestas deportivas:</strong> Predecir resultados deportivos, con sensación de "yo de esto sé"</li>
+                    <li><strong>⚠️ Prohibido para menores de 18 años:</strong> Consideradas conductas de riesgo en niños y adolescentes</li>
+                </ul>
+            </section>
+            
+            <!-- Legal vs Ilegal -->
+            <section id="legal" class="section-card">
+                <h2>Legal vs. Ilegal</h2>
+                <ul>
+                    <li><strong>Dominios *.bet.ar habilitados:</strong> Únicas plataformas legales en Argentina</li>
+                    <li><strong>Bloqueo a menores:</strong> Las plataformas legales no permiten ingreso de menores</li>
+                    <li><strong>Sitios ilegales:</strong> Si no termina en bet.ar, es ilegal</li>
+                    <li><strong>Denuncia:</strong> <a href="https://www.isslapampa.gob.ar/dafas_juego_ilegal/" target="_blank" rel="noopener">Reportar sitios ilegales aquí</a></li>
+                </ul>
+            </section>
+            
+            <!-- Riesgos -->
+            <section id="riesgos" class="section-card">
+                <h2>Riesgos en niños, niñas y adolescentes</h2>
+                <ul class="warning-list">
+                    <li>Alteraciones del sueño y mayor irritabilidad</li>
+                    <li>Cambios abruptos del estado de ánimo</li>
+                    <li>Preocupación constante y ansiedad</li>
+                    <li>Aislamiento social y desvinculación afectiva</li>
+                    <li>Pérdida de realidad o falsa percepción</li>
+                    <li>Impacto en rendimiento escolar y vínculos</li>
+                    <li>Posibilidad de desarrollar dependencia emocional</li>
+                </ul>
+            </section>
+            
+            <!-- Indicadores -->
+            <section id="indicadores" class="section-card">
+                <h2>Indicadores de juego problemático</h2>
+                <ul class="warning-list">
+                    <li>Jugar para calmar ansiedad o depresión</li>
+                    <li>Mentir u ocultar frecuencia de juego</li>
+                    <li>Pedir dinero a familiares o amigos</li>
+                    <li>Fantasía de "recuperar lo perdido" apostando más</li>
+                    <li>Irritación si no puede jugar (no despegarse del celular)</li>
+                    <li>Somnolencia constante o dormirse en clase</li>
+                    <li>Baja en el rendimiento académico</li>
+                    <li>Preocupación excesiva por resultados deportivos o dinero</li>
+                </ul>
+            </section>
+            
+            <!-- Recomendaciones -->
+            <section id="reco" class="section-card">
+                <h2>¿Qué hacer? Recomendaciones</h2>
+                
+                <h3>En la escuela</h3>
+                <ul>
+                    <li>Conversar sobre intereses digitales y riesgos</li>
+                    <li>Generar ámbitos de confianza y cuidado</li>
+                    <li>Educar en el buen uso de redes como herramientas</li>
+                    <li>Promover hábitos saludables de juego y descanso</li>
+                </ul>
+                
+                <h3>En casa</h3>
+                <ul>
+                    <li>Usar herramientas de control parental</li>
+                    <li>Revisar reseñas antes de comprar juegos</li>
+                    <li>Cuidado con chats de juegos (riesgo de desconocidos)</li>
+                    <li>Establecer acuerdos familiares sobre uso de pantallas</li>
+                    <li>Equilibrar mundo online y offline</li>
+                    <li>Supervisar uso de billeteras virtuales y dinero</li>
+                </ul>
+            </section>
+            
+            <!-- Apps -->
+            <section id="apps" class="section-card">
+                <h2>Apps que bloquean páginas de juego</h2>
+                <p>Herramientas de fácil acceso e instalación para bloquear sitios de apuestas:</p>
+                <ul>
+                    <li><strong>BetBlocker:</strong> Bloqueador específico para sitios de apuestas</li>
+                    <li><strong>Gamba:</strong> Control parental y bloqueo de contenido</li>
+                    <li><strong>Net Nanny:</strong> Filtro web familiar completo</li>
+                </ul>
+                <p><em>Nota: Estas son sugerencias orientativas, sin afiliación comercial.</em></p>
+            </section>
+            
+            <!-- Contacto -->
+            <section id="contacto" class="section-card contact-info">
+                <h2>¿Dudas o acompañamiento?</h2>
+                <p><strong>Programa de Juego Responsable — DAFAS · La Pampa</strong></p>
+                
+                <p>📞 <a href="tel:+542954383600">Teléfono: (2954) 383600, opción 3</a></p>
+                <p>✉️ <a href="mailto:juegoresponsable@dafas.isslp.gov.ar">juegoresponsable@dafas.isslp.gov.ar</a></p>
+                
+                <div class="contact-final">
+                    💬 Es con voz: si algo te preocupa, pedí ayuda.
+                </div>
+            </section>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>Contenido adaptado del material DAFAS 2025.</p>
+            <!-- TODO: logos oficiales -->
+        </div>
+    </footer>
+    
+    <!-- TODO: Analytics (Plausible) - No implementado -->
+    <!--
+    <script defer data-domain="yourdomain.com" src="https://plausible.io/js/script.js"></script>
+    -->
+    
+    <!-- TODO: PWA Support - No implementado -->
+    <!--
+    <link rel="manifest" href="/manifest.json">
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js');
+        }
+    </script>
+    -->
+</body>
+</html>
+
